@@ -11,7 +11,8 @@ namespace ГалихановаЛангуаге
 {
     using System;
     using System.Collections.Generic;
-    
+    using System.IO;
+
     public partial class Client
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
@@ -38,14 +39,50 @@ namespace ГалихановаЛангуаге
         {
             get
             {
-                if (PhotoPath == null)
-                {
+                if (string.IsNullOrWhiteSpace(PhotoPath))
                     return null;
-                }
-                else return "/imgs/" + PhotoPath;
+
+                // Находим полный путь к файлу
+                string projectPath = System.IO.Path.GetFullPath(System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\.."));
+                string fullPath = System.IO.Path.Combine(projectPath, "imgs", PhotoPath);
+
+                return System.IO.File.Exists(fullPath) ? fullPath : null;
             }
         }
-            
+
+        public int VisitCount
+        {
+            get
+            {
+                if (ClientService == null) return 0;
+                int count = 0;
+                foreach ( ClientService client in ClientService)
+                {
+                    count++;
+                }
+                return count;
+            }
+        }
+
+        public DateTime? LastVisitDate
+        {
+            get
+            {
+                if (VisitCount == 0) return null;
+                else
+                {
+                    DateTime date = DateTime.MinValue;
+                    foreach (ClientService client in ClientService)
+                    {
+                        if (client.StartTime > date)
+                            date = client.StartTime;
+                    }
+                    return date;
+                }
+            }
+        }
+
+
         public Nullable<System.DateTime> Birthday { get; set; }
         public string Email { get; set; }
         public System.DateTime RegistrationDate { get; set; }

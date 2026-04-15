@@ -5,8 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ГалихановаЛангуаге"
         mc:Ignorable="d"
-        Title="MainWindow" Height="600" Width="1000" MinHeight="450" MinWidth="800"
-        FontFamily="Comic Sans MS" Icon="/imgs/school_logo.ico">
+        Title="MainWindow" Height="600" Width="1400" MinHeight="450" MinWidth="800"
+        FontFamily="Comic Sans MS" Icon="/imgs/school_logo.ico" WindowStartupLocation="CenterScreen">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="60"/>
@@ -17,6 +17,8 @@
         <Grid Background="#E7F9BE"></Grid>
         
         <Image Source="/imgs/school_logo.png" HorizontalAlignment="Left" Margin="5"/>
+
+        <Button Name="BackBtn" Content="Назад" Click="BackBtn_Click" HorizontalAlignment="Right"></Button>
 
         <TextBlock Text="Лангуаге" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="30"></TextBlock>
 

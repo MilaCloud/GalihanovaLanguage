@@ -5,19 +5,50 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:ГалихановаЛангуаге"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
+      d:DesignHeight="500" d:DesignWidth="1400"
       Title="ClientPage" FontFamily="Comic Sans MS">
 
     <Grid>
-        <ListView Name="ClientListView" d:ItemsSource="{d:SampleData ItemCount=5}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="0">
+            <TextBlock Text="Поиск:" FontSize="20"  Margin="5"></TextBlock>
+            <TextBox Name="SearchTB" TextChanged="SearchTB_TextChanged" Width="250" Height="30"  Margin="5"></TextBox>
+
+            <TextBlock Text="Пол: " FontSize="20" Margin="5"></TextBlock>
+            <ComboBox Name="GenderCB" SelectionChanged="GenderCB_SelectionChanged" Width="200">
+                <TextBlock>все</TextBlock>
+                <TextBlock>женский</TextBlock>
+                <TextBlock>мужской</TextBlock>
+            </ComboBox>
+
+            <TextBlock Text="Сортировка:" FontSize="20"  Margin="5"></TextBlock>
+            <ComboBox Name="SortCB" SelectionChanged="SortCB_SelectionChanged" Width="300">
+                <TextBlock>все</TextBlock>
+                <TextBlock>по фамилии</TextBlock>
+                <TextBlock>по дате посещения</TextBlock>
+                <TextBlock>по кол-ву посещений</TextBlock>
+            </ComboBox>
+
+            <Button Name="AddClientBtn" Click="AddClientBtn_Click" Content="Добавить клиента" Width="200"></Button>
+
+        </StackPanel>
+        
+        <ListView Grid.Row="1" Name="ClientListView" d:ItemsSource="{d:SampleData ItemCount=5}">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <Grid>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition/>
-                            <ColumnDefinition/>
+                            <ColumnDefinition Width="10*"/>
+                            <ColumnDefinition Width="100*"/>
                             <ColumnDefinition Width="300"/>
-                            <ColumnDefinition/>
+                            <ColumnDefinition Width="300"/>
+                            <ColumnDefinition Width="400"/>
+                            <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions>
                             <RowDefinition/>
@@ -50,13 +81,40 @@
                         <TextBlock Text="{Binding Email}" Grid.Row="1" Grid.Column="3" FontSize="15"></TextBlock>
                         <TextBlock Text="{Binding Phone}" Grid.Row="2" Grid.Column="3" FontSize="15"></TextBlock>
 
-                        <TextBlock Text="{Binding Birthday, StringFormat={} Дата рождения: {0:d}}" Grid.Row="1" Grid.Column="2" FontSize="15"></TextBlock>
-                        <TextBlock Text="{Binding RegistrationDate, StringFormat={} Дата регистрации: {0:d}}" Grid.Row="2" Grid.Column="2" FontSize="15"></TextBlock>
+                        <TextBlock Text="{Binding Birthday, StringFormat={} Дата рождения: {0:dd.MM.yyyy}}" Grid.Row="1" Grid.Column="2" FontSize="15"></TextBlock>
+                        <TextBlock Text="{Binding RegistrationDate, StringFormat={} Дата регистрации: {0:dd.MM.yyyy}}" Grid.Row="2" Grid.Column="2" FontSize="15"></TextBlock>
+
+                        <TextBlock Text="{Binding LastVisitDate, StringFormat={} Дата последнего посещения: {0:dd.MM.yyyy}, TargetNullValue= Нет посещений}" Grid.Row="1" Grid.Column="4" FontSize="15"></TextBlock>
+                        <TextBlock Text="{Binding VisitCount, StringFormat={} Посещений всего: {0}}" Grid.Row="2" Grid.Column="4" FontSize="15"></TextBlock>
                         
-                        
+                        <Button Grid.Column="5" Grid.Row="2" Content="Удалить" Name="DeleteBtn" Click="DeleteBtn_Click"></Button>
+                        <Button Grid.Column="5" Grid.Row="1" Content="Редактировать" Name="EditBtn" Click="EditBtn_Click"></Button>
                     </Grid>
                 </DataTemplate>
             </ListView.ItemTemplate>
         </ListView>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"  Grid.Row="2">
+
+            <TextBlock Name="ResultPageTB" FontSize="20"></TextBlock>
+            
+            <ComboBox Name="ListSizeCB" SelectionChanged="ListSizeCB_SelectionChanged" Width="175">
+                <TextBlock>10</TextBlock>
+                <TextBlock>50</TextBlock>
+                <TextBlock>200</TextBlock>
+                <TextBlock>все</TextBlock>
+            </ComboBox>
+            
+            <Button Content="&lt;" Width="30" Height="30" Name="LeftButton" Click="LeftButton_Click"></Button>
+
+            <ListBox FontSize="20" Name="PageListBox" MouseUp="PageListBox_MouseUp">
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal"></WrapPanel>
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+            </ListBox>
+            <Button Content="&gt;" Width="30" Height="30" Name="RightButton" Click="RightButton_Click"></Button>
+        </StackPanel>
     </Grid>
 </Page>

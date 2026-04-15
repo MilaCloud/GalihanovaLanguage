@@ -73,6 +73,9 @@
     <Compile Include="DocumentByService.cs">
       <DependentUpon>ModelSchool.tt</DependentUpon>
     </Compile>
+    <Compile Include="EditPage.xaml.cs">
+      <DependentUpon>EditPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Gender.cs">
       <DependentUpon>ModelSchool.tt</DependentUpon>
     </Compile>
@@ -103,6 +106,10 @@
       <DependentUpon>ModelSchool.tt</DependentUpon>
     </Compile>
     <Page Include="ClientPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="EditPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
